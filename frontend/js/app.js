@@ -1,5 +1,11 @@
-// 배포 환경(Vercel) 전환 시 실제 백엔드 URL로 변경
-const API_BASE = "http://localhost:8000";
+// 동일 오리진(FastAPI 서빙 / Vercel 배포)에서는 상대 경로("") 사용,
+// 별도 정적 서버(Live Server 등)나 로컬 파일(file://)로 열었을 때만 로컬 백엔드 주소 사용
+const API_BASE =
+  window.location.protocol === "file:" ||
+  (["localhost", "127.0.0.1"].includes(window.location.hostname) &&
+    window.location.port !== "8000")
+    ? "http://localhost:8000"
+    : "";
 
 const targetButtons = document.querySelectorAll(".target-btn");
 const inputText = document.getElementById("inputText");
