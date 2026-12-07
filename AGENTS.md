@@ -12,7 +12,7 @@
   - [개요서_업무말투변환기.md](./개요서_업무말투변환기.md): 서비스 목적, 대상 사용자, 핵심 기능 요약
   - [PRD_업무말투변환기.md](./PRD_업무말투변환기.md): 완료 체크리스트, 기술 스택, 기능 범위, API 명세, 디렉토리 구조, 단계별 구현 순서
 - **현재 프로젝트 상태**:
-  - STEP 1(환경 준비), STEP 2(백엔드 구현 및 `solar-pro4` API 연동 검증), STEP 3(프론트엔드 구현 및 로컬 브라우저 E2E 검증)가 완료되었으며, Vercel 배포용 진입점(`api/index.py`), 루트 `requirements.txt`, `vercel.json`, `app.js`의 `API_BASE` 오리진 분기가 반영되었습니다.
+  - STEP 1(환경 준비), STEP 2(백엔드 구현 및 `solar-pro4` API 연동 검증), STEP 3(프론트엔드 구현 및 로컬 브라우저 E2E 검증)가 완료되었으며, Vercel 배포용 진입점(루트 `app.py`), 루트 `requirements.txt`, `vercel.json`, `app.js`의 `API_BASE` 오리진 분기가 반영되었습니다.
   - STEP 4(GitHub 푸시 및 Vercel 환경 변수 `UPSTAGE_API_KEY` 등록·재배포 확인)가 남아 있습니다.
 
 ---
@@ -34,8 +34,7 @@
 biztalk_antigravity/
 ├── .agents/                    # MCP 설정 및 프로젝트 스킬
 ├── .venv/                      # Python 가상환경 (Git 제외)
-├── api/
-│   └── index.py                # Vercel 서버리스 FastAPI 진입점
+├── app.py                      # Vercel FastAPI 진입점 (자동 감지)
 ├── backend/
 │   ├── main.py                 # FastAPI 앱, CORS, 정적 파일 라우팅
 │   ├── routers/
