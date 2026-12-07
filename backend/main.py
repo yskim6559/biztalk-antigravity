@@ -8,7 +8,12 @@ from fastapi.staticfiles import StaticFiles
 
 from routers import convert
 
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+_DEFAULT_FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+FRONTEND_DIR = (
+    _DEFAULT_FRONTEND_DIR
+    if _DEFAULT_FRONTEND_DIR.is_dir()
+    else Path.cwd() / "frontend"
+)
 
 app = FastAPI(title="업무 말투 변환기 API")
 

@@ -507,6 +507,7 @@ uvicorn main:app --reload --port 8000
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.py": {
+      "includeFiles": "{backend/**,frontend/**}",
       "excludeFiles": "{.venv/**,test_result/**,docs/**}"
     }
   },
