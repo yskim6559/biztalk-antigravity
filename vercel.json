@@ -6,10 +6,10 @@
       "excludeFiles": "{.venv/**,test_result/**,docs/**}"
     }
   },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/api/index.py"
-    }
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/api/(.*)", "dest": "/api/index.py" },
+    { "src": "/health", "dest": "/api/index.py" },
+    { "src": "/[^.]*", "dest": "/index.html", "status": 200 }
   ]
 }
