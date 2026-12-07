@@ -3,7 +3,7 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from routers import convert
@@ -58,10 +58,9 @@ async def serve_index():
     index_path = FRONTEND_DIR / "index.html"
     if index_path.is_file():
         return FileResponse(index_path)
-    return JSONResponse(
-        status_code=404,
-        content={"detail": "public/index.html이 아직 생성되지 않았습니다."},
-    )
+    # Vercel에서는 public/ 파일이 함수 번들이 아닌 CDN에만 올라가므로,
+    # CDN이 서빙하는 /index.html로 보낸다.
+    return RedirectResponse(url="/index.html", status_code=307)
 
 
 for subdir in ("css", "js"):
