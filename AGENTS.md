@@ -12,8 +12,8 @@
   - [개요서_업무말투변환기.md](./개요서_업무말투변환기.md): 서비스 목적, 대상 사용자, 핵심 기능 요약
   - [PRD_업무말투변환기.md](./PRD_업무말투변환기.md): 완료 체크리스트, 기술 스택, 기능 범위, API 명세, 디렉토리 구조, 단계별 구현 순서
 - **현재 프로젝트 상태**:
-  - 기획 문서(`개요서_업무말투변환기.md`, `PRD_업무말투변환기.md`), `.agents/` 설정, `.env`, `.gitignore`가 구성된 초기 단계입니다.
-  - 실제 애플리케이션 디렉토리(`backend/`, `frontend/`, `.venv/`)는 아직 생성되지 않았으며, PRD의 STEP 1~4 순서에 따라 구현될 예정입니다.
+  - STEP 1(환경 준비), STEP 2(백엔드 구현 및 `solar-pro4` API 연동 검증), STEP 3(프론트엔드 구현 및 로컬 브라우저 E2E 검증)가 완료되었습니다.
+  - `backend/` 내 `main.py`, `routers/convert.py`, `services/tone_converter.py`, `prompts/templates.py`, `models/schemas.py`와 `frontend/` 내 `index.html`, `css/style.css`, `js/app.js`가 구현·검증되었으며, PRD의 STEP 4(GitHub 푸시 및 Vercel 배포)가 남아 있습니다.
 
 ---
 
@@ -110,7 +110,7 @@ biztalk_antigravity/
   - `.env` 파일의 내용을 읽거나, 터미널/응답에 출력하거나, Git에 커밋하지 않습니다.
   - `UPSTAGE_API_KEY`, `GITHUB_API_KEY`, `CONTEXT7_API_KEY` 등 모든 키는 환경 변수로만 참조하며 코드에 하드코딩하지 않습니다.
 - **`.gitignore` 유지**:
-  - 현재 `.gitignore`에는 `.env`만 등록되어 있으므로, 프로젝트 구현 단계에서 `.venv/`, `__pycache__/`, `*.pyc`, `.DS_Store`, `node_modules/` 등을 누락 없이 포함하도록 관리합니다.
+  - `.env`, `.venv/`, `__pycache__/`, `*.pyc`, `.DS_Store`, `node_modules/`가 누락 없이 유지되도록 관리합니다.
 - **Git 작업 주의**:
   - 사용자 확인 없이 임의로 커밋하거나 원격 저장소에 푸시하지 않습니다.
 
