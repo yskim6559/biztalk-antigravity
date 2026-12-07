@@ -8,11 +8,11 @@ from fastapi.staticfiles import StaticFiles
 
 from routers import convert
 
-_DEFAULT_FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+_DEFAULT_FRONTEND_DIR = Path(__file__).resolve().parent.parent / "public"
 FRONTEND_DIR = (
     _DEFAULT_FRONTEND_DIR
     if _DEFAULT_FRONTEND_DIR.is_dir()
-    else Path.cwd() / "frontend"
+    else Path.cwd() / "public"
 )
 
 app = FastAPI(title="업무 말투 변환기 API")
@@ -60,7 +60,7 @@ async def serve_index():
         return FileResponse(index_path)
     return JSONResponse(
         status_code=404,
-        content={"detail": "frontend/index.html이 아직 생성되지 않았습니다."},
+        content={"detail": "public/index.html이 아직 생성되지 않았습니다."},
     )
 
 

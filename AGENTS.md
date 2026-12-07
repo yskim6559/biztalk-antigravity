@@ -47,7 +47,7 @@ biztalk_antigravity/
 │   ├── models/
 │   │   └── schemas.py          # Pydantic 요청/응답 스키마
 │   └── requirements.txt
-├── frontend/
+├── public/                     # 프론트엔드 (Vercel CDN이 정적 서빙)
 │   ├── index.html
 │   ├── css/style.css
 │   └── js/app.js
